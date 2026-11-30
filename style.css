@@ -1,0 +1,97 @@
+/* ─────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink:   #FF4EA1;
+  --pink-glow: rgba(255, 78, 161, 0.35);
+  --white:  #FFFFFF;
+  --black:  #000000;
+  --font:   'Outfit', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────
+   HERO
+───────────────────────────────────── */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  background: var(--black);
+  overflow: hidden;
+}
+
+/* Cerchio bianco dietro la scritta */
+.hero__circle {
+  position: absolute;
+  width: clamp(340px, 50vw, 680px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--white);
+
+  /* leggero bloom per effetto premium */
+  box-shadow:
+    0 0 80px 20px rgba(255,255,255,0.18),
+    0 0 200px 60px rgba(255,255,255,0.08);
+
+  /* animazione pulsazione sottile */
+  animation: pulse 6s ease-in-out infinite;
+}
+
+/* Scritta PORTFOLIO */
+.hero__title {
+  position: relative;          /* sovrapposta al cerchio */
+  z-index: 2;
+  font-size: clamp(3.5rem, 10vw, 10rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--pink);
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+
+  /* glow rosa intorno al testo */
+  text-shadow:
+    0 0 30px var(--pink-glow),
+    0 0 80px var(--pink-glow),
+    0 0 160px rgba(255, 78, 161, 0.15);
+
+  /* entrata animata */
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─────────────────────────────────────
+   KEYFRAMES
+───────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
